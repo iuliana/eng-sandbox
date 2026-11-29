@@ -110,7 +110,7 @@ public class TrebuchetTwoDay1 {
     }
 
 
-    public static void main(String... args) throws IOException {
+    static void main() throws IOException {
        var trebuchet = new TrebuchetTwoDay1();
         System.out.println(trebuchet.sum);
     }
