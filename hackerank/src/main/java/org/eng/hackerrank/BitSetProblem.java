@@ -22,7 +22,7 @@ public class BitSetProblem {
         AND, OR, XOR, FLIP, SET
     }
 
-    public static void main(String... args) {
+    static void main() {
         try (var in = new Scanner(System.in)) {
             var n = in.nextInt();
             if (n < 1 || n > 1_000) {
@@ -94,5 +94,3 @@ public class BitSetProblem {
         return barr[0].cardinality() + " " + barr[1].cardinality();
     }
 }
-
-

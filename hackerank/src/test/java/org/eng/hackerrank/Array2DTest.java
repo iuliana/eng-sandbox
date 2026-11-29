@@ -15,6 +15,7 @@ public class Array2DTest {
     void test00() throws IOException {
        testTheThing("matrix-00");
     }
+
     @Test
     void test01() throws IOException {
         testTheThing("matrix-01");

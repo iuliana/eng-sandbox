@@ -38,7 +38,7 @@ import static java.lang.System.out;
  * <a href="https://www.hackerrank.com/challenges/java-sort/problem">Java Sort</a>
  */
 public class SortProblem {
-    public static void main(String... args) {
+    static void main() {
         try(var in = new Scanner(System.in)){
             var testCases = Integer.parseInt(in.nextLine());
             if(testCases< 2 || testCases> 1000) {
@@ -107,4 +107,3 @@ public class SortProblem {
         }
     }
 }
-

@@ -41,7 +41,7 @@ import static java.lang.System.out;
  */
 public class BasicSin {
 
-    public static void main(String... args) throws IOException {
+    static void main() throws IOException {
         try(BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))){
             IntStream.range(0, 3).forEach(_ -> {
                 try {

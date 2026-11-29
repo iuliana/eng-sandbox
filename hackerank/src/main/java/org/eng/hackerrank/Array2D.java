@@ -10,14 +10,14 @@ import java.util.stream.IntStream;
  */
 public class Array2D {
 
-    public static void main(String... args) throws IOException {
+    static void main() throws IOException {
         var matrix = new int[6][6];
         try(var bufferedReader = new BufferedReader(new InputStreamReader(System.in))) {
 
             IntStream.range(0, 6).forEach(i -> {
                 try {
                     var vals = bufferedReader.readLine().replaceAll("\\s+$", "").split(" ");
-                    for (int j = 0; j < vals.length; j++) {
+                    for (var j = 0; j < vals.length; j++) {
                         matrix[i][j] = Integer.parseInt(vals[j]);
                         if (matrix[i][j] < -9 || matrix[i][j] > 9) {
                             throw new IllegalArgumentException("Unsuitable number!");
@@ -28,8 +28,8 @@ public class Array2D {
                 }
             });
         }
-        //System.out.println(Arrays.deepToString(matrix));
-        System.out.println(compute(matrix));
+        //IO.println(Arrays.deepToString(matrix));
+        IO.println(compute(matrix));
     }
 
     public static int compute(int[][] matrix) {

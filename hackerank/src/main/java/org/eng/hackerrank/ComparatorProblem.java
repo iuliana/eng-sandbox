@@ -12,7 +12,7 @@ import static java.lang.System.out;
  */
 public class ComparatorProblem {
 
-    public static void main(String... args) {
+    static void main() {
         try (var scan = new Scanner(System.in)){
             var n = scan.nextInt();
 
