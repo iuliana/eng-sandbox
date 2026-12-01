@@ -45,19 +45,10 @@ import java.util.stream.Stream;
 /// Ex: If the dial were pointing at 11, a rotation of R8 would cause the dial to point at 19. After that, a rotation of L19 would cause it to point at 0.
 /// The dial starts by pointing at 50.
 /// The actual password is the number of times the dial is left pointing at 0 after any rotation in the sequence.
-public class SecretEntrance {
-
-
-    static void main() throws IOException {
-         // L  -> current - value = res ; res < 0 ?  100 - res : res => current
-
-        var se = new SecretEntrance();
-        var password = se.solve("safe-input1.txt");
-        IO.println("Password: " + password);
-    }
+public class DialRotations {
 
     int solve(final String filename) throws IOException {
-        var lines = SecretEntrance.lines(filename, this.getClass()).toList();
+        var lines = DialRotations.lines(filename, this.getClass()).toList();
         var in = new SecretEntranceInput(lines);
         in.validate();
         var rotations = in.input;

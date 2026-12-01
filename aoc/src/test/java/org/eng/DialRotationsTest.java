@@ -37,53 +37,53 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 ///
 /// @author iulianacosmina on 29/11/2026
 ///
-public class SecretEntranceTest {
+public class DialRotationsTest {
 
     @Test // entry with malformed directions
     void testZero() {
-        var se = new SecretEntrance();
+        var se = new DialRotations();
         var exception = assertThrows(IllegalArgumentException.class, () ->se.solve("secret-entrance/input0.txt"));
         assertEquals("Malformed input: Direction Unknown: B", exception.getMessage());
     }
 
     @Test // entry with forbidden rotation number
     void testOne() {
-        var se = new SecretEntrance();
+        var se = new DialRotations();
         var exception = assertThrows(IllegalArgumentException.class, () ->se.solve("secret-entrance/input1.txt"));
         assertEquals("Malformed input: Unsuitable rotation number: -444", exception.getMessage());
     }
 
     @Test // entry with malformed number of rotations
     void testTwo() {
-        var se = new SecretEntrance();
+        var se = new DialRotations();
         var exception = assertThrows(IllegalArgumentException.class, () ->se.solve("secret-entrance/input2.txt"));
         assertEquals("Malformed input: For input string: \"L8\"", exception.getMessage());
     }
 
     @Test // sample entry
     void testThree() throws IOException {
-        var se = new SecretEntrance();
+        var se = new DialRotations();
         var password = se.solve("secret-entrance/input3.txt");
         assertEquals(3, password);
     }
 
     @Test // sample entry with lower case
     void testFour() throws IOException {
-        var se = new SecretEntrance();
+        var se = new DialRotations();
         var password = se.solve("secret-entrance/input4.txt");
         assertEquals(3, password);
     }
 
     @Test // sample entry with hundreds of rotations
     void testFive() throws IOException {
-        var se = new SecretEntrance();
+        var se = new DialRotations();
         var password = se.solve("secret-entrance/input5.txt");
         assertEquals(3, password);
     }
 
     @Test
     void test99() throws IOException {
-        var se = new SecretEntrance();
+        var se = new DialRotations();
         var password = se.solve("secret-entrance/input99.txt");
         assertEquals(1182, password);
     }
