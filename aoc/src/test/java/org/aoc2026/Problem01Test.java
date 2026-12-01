@@ -30,15 +30,15 @@ package org.aoc2026;
 import org.eng.utilities.InReader;
 import org.junit.jupiter.api.Test;
 
-import java.io.BufferedReader;
 import java.io.IOException;
+import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 ///
 /// @author iulianacosmina on 30/11/2026
 ///
-public class ProblemOneTest {
+public class Problem01Test {
 
     @Test
     void testSampleZero() throws IOException {
@@ -52,18 +52,25 @@ public class ProblemOneTest {
         testTheThing("2026/one/sample-01", 1);
     }
 
-
+    ///
+    /// @throws IOException
+    /// >> Duration [most common]:  6854875 ms
+    /// >> Duration [least common]: 2736042 ms
     @Test
-    void testSampleTwo() throws IOException {
+void testSampleTwo() throws IOException {
         testTheThing("2026/one/sample-02", -1);
         testTheThing("2026/one/sample-02", 1);
     }
 
     void testTheThing(String filename, int max) throws IOException {
-       var data = InReader.lines(filename + ".in", this.getClass());
+        var start =  System.nanoTime();
+        var data = InReader.lines(filename + ".in", this.getClass());
 
-        var pb = new ProblemOne(data);
+        var pb = new Problem01(data);
         var out = pb.solve( max);
+        var elapsedNanos = System.nanoTime() - start;
+        var elapsed = Duration.ofNanos(elapsedNanos);
+        IO.println(">> Duration " + (max < 0 ? "[most common]:  " : "[least common]: ") + elapsed.toNanos() + " ms");
 
         var expected  = InReader.lines(filename + ".out", this.getClass()).toList();
         if (max < 0) {

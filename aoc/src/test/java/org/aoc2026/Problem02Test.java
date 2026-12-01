@@ -27,52 +27,47 @@ SOFTWARE.
 */
 package org.aoc2026;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.stream.Stream;
+import org.eng.utilities.InReader;
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 ///
 /// @author iulianacosmina on 30/11/2026
 ///
-public class ProblemOne {
+public class Problem02Test {
 
-    public ProblemOne(Stream<String> input) {
-        this.input = input;
+    @Test
+    void testSampleZero() throws IOException {
+        testTheThing("2026/two/sample-00", -1);
+        testTheThing("2026/two/sample-00", 1);
     }
 
-    Stream<String> input;
-    Map<String, Long> ids = new HashMap<>();
+    @Test
+    void testSampleOne() throws IOException {
+        testTheThing("2026/two/sample-01", -1);
+        testTheThing("2026/two/sample-01", 1);
+    }
 
- static void main() {
-    var pb = new ProblemOne(Stream.of());
+    @Test
+    void testSampleTwo() throws IOException {
+        testTheThing("2026/two/sample-02", -1);
+        testTheThing("2026/two/sample-02", 1);
+    }
 
- }
+    void testTheThing(String filename, int max) throws IOException {
+       var data = InReader.lines(filename + ".in", this.getClass());
 
- Object solve(int max){
-     input.forEach(item -> {
-        validate(item);
-         ids.merge(item, 1L, Long::sum);
-     });
+        var pb = new Problem02();
+        var out = pb.solve();
 
-     var itemsSet = new ArrayList<>(ids.entrySet());
-     itemsSet.sort((o1, o2) -> max * Long.compare(o1.getValue(), o2.getValue()));
-     var n = 3;
-     long mult = 1;
-     Iterator<Map.Entry<String,Long>> iterator = itemsSet.iterator();
-     for (int i = 0; i < n; i++) {
-         mult = mult * Long.parseLong(iterator.next().getKey());
-     }
-
-     return mult;
- }
-
- void validate( final String itemIdStr){
-     try {
-         Long.parseLong(itemIdStr);
-     } catch (NumberFormatException nfe){
-         throw new IllegalArgumentException(nfe.getMessage());
-     }
+        var expected  = InReader.lines(filename + ".out", this.getClass()).toList();
+        if (max < 0) {
+            assertEquals(Long.parseLong(expected.getFirst()), out);
+        } else {
+            assertEquals(Long.parseLong(expected.getLast()), out);
+        }
     }
 }
