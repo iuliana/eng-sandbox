@@ -47,7 +47,7 @@ public class Problem01 {
     List<Data> ids = new ArrayList<>();
 
 
-    Long solve(int max){
+    Long solve(boolean leastCommon, boolean classic){
         input.forEach(item -> {
             validate(item);
             var data = new Data(item);
@@ -58,14 +58,18 @@ public class Problem01 {
                 ids.add(data);
             }
         });
-        ids.sort(Comparator.comparingLong(o -> o.count));
+        if (classic) {
+            ids.sort(Comparator.comparingLong(o -> o.count));
+        } else {
+            RadixSort.radixSort(ids);
+        }
 
         var n = 3;
         long mult = 1;
-        int start = max > 0 ? 0 : ids.size() - n;
-        int end = max > 0 ? n : ids.size();
 
-        for (int i = start; i < end; i++) {
+        /// least common: 0,1,2
+        /// most common:  n-3, n-2, n-1
+        for (int i = (leastCommon ? 0 : ids.size() - n); i < (leastCommon ? n : ids.size()); i++) {
             mult = mult * Long.parseLong(ids.get(i).id);
         }
         return mult;
@@ -78,38 +82,85 @@ public class Problem01 {
             throw new IllegalArgumentException(nfe.getMessage());
         }
     }
+}
 
-    static class Data {
-        String id;
-        Long count = 1L;
+class Data {
+    String id;
+    Long count = 1L;
 
-        public Data(String id) {
-            this.id = id;
+    public Data(String id) {
+        this.id = id;
+    }
+
+    public void increment(){
+        count = count + 1;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Data data = (Data) o;
+        return Objects.equals(id, data.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
+    }
+
+
+    @Override
+    public String toString() {
+        return "{" +
+                "id='" + id + '\'' +
+                ", count=" + count +
+                '}';
+    }
+}
+
+class RadixSort {
+    // Function to get the maximum number
+    public static Data getMax(List<Data> arr) {
+        return arr.stream().max(Comparator.comparingLong(o -> o.count)).orElse(null);
+    }
+
+    // Counting Sort used by Radix Sort (for digit place)
+    public static void countingSort(List<Data> arr, int place) {
+        int n = arr.size();
+        Data[] output = new Data[n];
+        int[] count = new int[10]; // Digits 0-9
+
+        // Count occurrences
+        for (int i = 0; i < n; i++) {
+            int digit = Math.toIntExact((arr.get(i).count / place) % 10);
+            count[digit]++;
         }
 
-        public void increment(){
-            count = count + 1;
+        // Accumulate counts
+        for (int i = 1; i < 10; i++) {
+            count[i] += count[i - 1];
         }
 
-        @Override
-        public boolean equals(Object o) {
-            if (o == null || getClass() != o.getClass()) return false;
-            Data data = (Data) o;
-            return Objects.equals(id, data.id);
+        // Build the output array
+        for (int i = n - 1; i >= 0; i--) {
+            int digit = Math.toIntExact((arr.get(i).count / place) % 10);
+            output[count[digit] - 1] = arr.get(i);
+            count[digit]--;
         }
 
-        @Override
-        public int hashCode() {
-            return Objects.hashCode(id);
+        // Copy to original array
+        for (int i = 0; i < n; i++) {
+            arr.set(i, output[i]);
         }
+    }
 
+    // Main Radix Sort function
+    public static void radixSort(List<Data> arr) {
+        var max = getMax(arr);
 
-        @Override
-        public String toString() {
-            return "{" +
-                    "id='" + id + '\'' +
-                    ", count=" + count +
-                    '}';
+        // Apply counting sort to each digit
+        for (int place = 1; max.count / place > 0; place *= 10) {
+            countingSort(arr, place);
         }
     }
 }
