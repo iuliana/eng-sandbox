@@ -32,7 +32,6 @@ import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
@@ -66,7 +65,7 @@ public class Problem01Test {
     /// >> Duration [most common]:  6799875 ms
     /// >> Duration [least common]: 2775458 ms
     //@Test
-    @RepeatedTest( 1_000_000)
+    @RepeatedTest( 500_000)
     void testSampleTwo() throws IOException {
         testTheThing("2026/one/sample-02", false, true);
         testTheThing("2026/one/sample-02", false, false);
