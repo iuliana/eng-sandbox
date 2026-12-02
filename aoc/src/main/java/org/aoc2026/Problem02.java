@@ -42,17 +42,16 @@ public class Problem02 {
         long sum = 0;
         "roygbv".chars().forEach(c -> cll.addNode((char) c));
         if (v2) {
-            String reducedProgram = program;
-            while (!reducedProgram.isEmpty()) {
-                if (reducedProgram.contains(cll.head.val())) {
-                    var allMaxDistanceCount = reducedProgram.chars().filter(c -> c == cll.head.value).count();
+            while (!program.isEmpty()) {
+                if (program.contains(cll.head.val())) {
+                    var allMaxDistanceCount = program.chars().filter(c -> c == cll.head.value).count();
                     sum += cll.size * allMaxDistanceCount;
-                    reducedProgram = reducedProgram.replace(cll.head.val(), ""); // replace all
+                    program = program.replace(cll.head.val(), ""); // replace all
                 } else {
-                    var max = maxDistanceNode(reducedProgram);
+                    var max = maxDistanceNode(program);
                     sum += max.left();
                     cll.head = max.right();
-                    reducedProgram = reducedProgram.replaceFirst(cll.head.val(), ""); // replace only the first one
+                    program = program.replaceFirst(cll.head.val(), ""); // replace only the first one
                 }
 
             }
@@ -65,10 +64,10 @@ public class Problem02 {
         return sum;
     }
 
-    Pair<Integer, Node> maxDistanceNode(String reducedProgram){
+    Pair<Integer, Node> maxDistanceNode(String program){
         var mlist = new ArrayList<Pair<Integer,Node>>();
-        for (var i = 0; i < reducedProgram.length(); i++) {
-            mlist.add(cll.traverse(reducedProgram.charAt(i), false));
+        for (var i = 0; i < program.length(); i++) {
+            mlist.add(cll.traverse(program.charAt(i), false));
         }
         mlist.sort((o1, o2) -> Integer.compare(o2.left(), o1.left()));
         return mlist.getFirst();
@@ -80,7 +79,7 @@ record Pair<T1, T2> (T1 left, T2 right) {}
 class Node {
 
     char value;
-    Node nextNode;
+    Node next;
 
     public Node(char value) {
         this.value = value;
@@ -103,11 +102,11 @@ class CircularLinkedList {
         if (head == null) {
             head = newNode;
         } else {
-            tail.nextNode = newNode;
+            tail.next = newNode;
         }
 
         tail = newNode;
-        tail.nextNode = head;
+        tail.next = head;
         size++;
     }
 
@@ -116,17 +115,19 @@ class CircularLinkedList {
         var currentNode = head;
 
         if (currentNode.value == nextCh) {
-            return new Pair (size, currentNode); // fast exit
+            return new Pair<>(size, currentNode); // fast exit
         }
+        return traverse(nextCh,changeHead, sum, currentNode.next);
+    }
 
-        do {
-            currentNode = currentNode.nextNode;
-            sum++;
-        } while (currentNode.value != nextCh);
-
-        if (changeHead) {
-            head = currentNode; // moving the head
+    public Pair<Integer, Node> traverse(char nextCh, boolean changeHead, Integer sum, Node currentNode) {
+        sum++;
+        if (currentNode.value == nextCh) {
+            if (changeHead) {
+                head = currentNode; // moving the head
+            }
+            return new Pair<>(sum, currentNode);
         }
-        return new Pair (sum, currentNode);
+        return traverse(nextCh, changeHead, sum, currentNode.next);
     }
 }
