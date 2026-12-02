@@ -30,9 +30,9 @@ package org.aoc2026;
 ///
 /// @author iulianacosmina on 30/11/2026
 ///
-public class ProblemThree {
+public class Problem03 {
 
- static void main() {
-
+ Object solve() {
+  return null;
  }
 }

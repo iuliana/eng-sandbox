@@ -64,8 +64,8 @@ public class Problem01Test {
     /// Radix
     /// >> Duration [most common]:  6799875 ms
     /// >> Duration [least common]: 2775458 ms
-    //@Test
-    @RepeatedTest( 500_000)
+    @Test
+    //@RepeatedTest( 500_000)
     void testSampleTwo() throws IOException {
         testTheThing("2026/one/sample-02", false, true);
         testTheThing("2026/one/sample-02", false, false);

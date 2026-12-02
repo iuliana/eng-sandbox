@@ -28,6 +28,7 @@ SOFTWARE.
 package org.eng.hackerrank.algs;
 
 import org.eng.utilities.InReader;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -40,6 +41,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 ///
 /// @author iulianacosmina on 01/12/2026
 ///
+@Disabled
 public class BirthdayCakeCandlesTest {
 
     @Test

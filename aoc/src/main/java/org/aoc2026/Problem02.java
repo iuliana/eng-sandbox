@@ -27,13 +27,131 @@ SOFTWARE.
 */
 package org.aoc2026;
 
+import java.util.ArrayList;
+import java.util.List;
+
 ///
 /// @author iulianacosmina on 30/11/2026
-///
+/// [Day Two](https://adventofcode.com/2026/day/2)
+/// r -> o = 1
+/// x -> x = 6
+/// r o y g b v
 public class Problem02 {
 
+    CircularLinkedList cll = new CircularLinkedList();
 
-    Object solve() {
-         return null;
+    long solve(String program, boolean v2) {
+        "roygbv".chars().forEach(c -> cll.addNode((char) c));
+
+        char start = cll.headVal();
+        long sum = 0;
+        if (v2) {
+            String reducedProgram = program;
+            if (program.contains("r")) { // adding all r -> r
+                var allMaxDistance = program.chars().filter(c -> c == cll.headVal()).count();
+                sum = cll.size * allMaxDistance;
+                reducedProgram = program.replace("r", "");
+            }
+            while (!reducedProgram.isEmpty()) {
+                var mlist = allDistances(start, reducedProgram);
+                if (mlist.getFirst().value() == start) {
+                    while (mlist.getFirst().value() == start) { // adding all x -> x
+                        sum += cll.size;
+                        mlist.removeFirst();
+                        if (mlist.isEmpty()) return sum;
+                    }
+                    reducedProgram = reducedProgram.replace(start +"", ""); // start does not change
+                } else {
+                    var max = mlist.getFirst();
+                    sum += max.distance();
+                    start = max.value();
+                    reducedProgram = reducedProgram.replaceFirst(start +"", ""); // replace only the first one
+                }
+            }
+        } else {
+            for (var i = 0; i < program.length(); i++) {
+                var next = program.charAt(i);
+                sum += cll.traverse(start, next);
+                start = next;
+            }
+        }
+        return sum;
+    }
+
+    List<Pair> allDistances(char start, String reducedProgram){
+        var mlist = new ArrayList<Pair>();
+        for (var i = 0; i < reducedProgram.length(); i++) {
+            var next = reducedProgram.charAt(i);
+            mlist.add(new Pair(next, cll.traverse(start, next)));
+        }
+        mlist.sort((o1, o2) -> Integer.compare(o2.distance(), o1.distance()));
+        return mlist;
+    }
+}
+
+record Pair (char value, int distance) {}
+
+class Node {
+
+    char value;
+    Node nextNode;
+
+    public Node(char value) {
+        this.value = value;
+    }
+
+}
+
+
+class CircularLinkedList {
+    Node head = null;
+    Node tail = null;
+    int size = 0;
+
+    public void addNode(char value) {
+        var newNode = new Node(value);
+
+        if (head == null) {
+            head = newNode;
+        } else {
+            tail.nextNode = newNode;
+        }
+
+        tail = newNode;
+        tail.nextNode = head;
+        size++;
+    }
+
+    public char headVal (){
+        return head.value;
+    }
+
+    public Node getStart(char value){
+        Node currentNode = head;
+
+        do {
+            if (currentNode.value == value) {
+                return currentNode; // should only exit through here
+            }
+            currentNode = currentNode.nextNode;
+        } while (currentNode != head);
+        return null; // not found
+    }
+
+    public int traverse(char startCh, char nextCh) {
+        int sum = 0;
+        Node currentNode = getStart(startCh);
+
+        if (currentNode.value == nextCh) {
+            return size; // fast exit
+        }
+
+        if (head != null) {
+            do {
+                currentNode = currentNode.nextNode;
+                sum++;
+            } while (currentNode.value != nextCh);
+        }
+        return sum;
     }
 }

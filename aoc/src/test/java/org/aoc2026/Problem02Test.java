@@ -28,6 +28,7 @@ SOFTWARE.
 package org.aoc2026;
 
 import org.eng.utilities.InReader;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -41,30 +42,66 @@ public class Problem02Test {
 
     @Test
     void testSampleZero() throws IOException {
-        testTheThing("2026/two/sample-00", -1);
-        testTheThing("2026/two/sample-00", 1);
+        testTheThing("2026/two/sample-00", false);
+        testTheThing("2026/two/sample-00", true);
     }
 
     @Test
     void testSampleOne() throws IOException {
-        testTheThing("2026/two/sample-01", -1);
-        testTheThing("2026/two/sample-01", 1);
+        testTheThing("2026/two/sample-01", false);
+        testTheThing("2026/two/sample-01", true);
     }
 
     @Test
     void testSampleTwo() throws IOException {
-        testTheThing("2026/two/sample-02", -1);
-        testTheThing("2026/two/sample-02", 1);
+        testTheThing("2026/two/sample-02", false);
+        testTheThing("2026/two/sample-02", true);
     }
 
-    void testTheThing(String filename, int max) throws IOException {
-       var data = InReader.lines(filename + ".in", this.getClass());
+    @Test
+    void testSampleThree() throws IOException {
+        testTheThing("2026/two/sample-03", false);
+        testTheThing("2026/two/sample-03", true);
+    }
+
+    @Test // the puzzle entry
+    void testSampleFour() throws IOException {
+        testTheThing("2026/two/sample-04", false);
+        testTheThing("2026/two/sample-04", true);
+    }
+
+    @Test // the puzzle entry
+    void testSampleFive() throws IOException {
+        testTheThing("2026/two/sample-05", false);
+        testTheThing("2026/two/sample-05", true);
+    }
+
+    @Test // the puzzle entry
+    void testSampleSix() throws IOException {
+        testTheThing("2026/two/sample-06", false);
+        testTheThing("2026/two/sample-06", true);
+    }
+
+    @Test // the puzzle entry
+    void testSampleSeven() throws IOException {
+        testTheThing("2026/two/sample-07", false);
+        testTheThing("2026/two/sample-07", true);
+    }
+
+    @Test // the puzzle entry
+    void testSampleEight() throws IOException {
+        testTheThing("2026/two/sample-08", false);
+        testTheThing("2026/two/sample-08", true);
+    }
+
+    void testTheThing(String filename, boolean v2) throws IOException {
+       var program = InReader.text(filename + ".in", this.getClass()).trim();
 
         var pb = new Problem02();
-        var out = pb.solve();
+        var out = pb.solve(program, v2);
 
         var expected  = InReader.lines(filename + ".out", this.getClass()).toList();
-        if (max < 0) {
+        if (!v2) {
             assertEquals(Long.parseLong(expected.getFirst()), out);
         } else {
             assertEquals(Long.parseLong(expected.getLast()), out);
