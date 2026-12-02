@@ -32,6 +32,7 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -94,14 +95,18 @@ public class Problem02Test {
         testTheThing("2026/two/sample-08", true);
     }
 
-    void testTheThing(String filename, boolean v2) throws IOException {
+    void testTheThing(String filename, boolean p2) throws IOException {
        var program = InReader.text(filename + ".in", this.getClass()).trim();
 
         var pb = new Problem02();
-        var out = pb.solve(program, v2);
+        var start =  System.nanoTime();
+        var out = pb.solve(program, p2);
+        var elapsedNanos = System.nanoTime() - start;
+        var elapsed = Duration.ofNanos(elapsedNanos);
+        IO.println((p2 ? "(P2) >> " : "(P1) >> " ) + elapsed.toNanos() + " ns");
 
         var expected  = InReader.lines(filename + ".out", this.getClass()).toList();
-        if (!v2) {
+        if (!p2) {
             assertEquals(Long.parseLong(expected.getFirst()), out);
         } else {
             assertEquals(Long.parseLong(expected.getLast()), out);

@@ -27,6 +27,8 @@ SOFTWARE.
 */
 package org.aoc2026;
 
+import org.eng.utilities.Pair;
+
 import java.util.ArrayList;
 ///
 /// @author iulianacosmina on 30/11/2026
@@ -38,23 +40,11 @@ public class Problem02 {
 
     CircularLinkedList cll = new CircularLinkedList();
 
-    long solve(String program, boolean v2) {
+    long solve(String program, boolean p2) {
         long sum = 0;
         "roygbv".chars().forEach(c -> cll.addNode((char) c));
-        if (v2) {
-            while (!program.isEmpty()) {
-                if (program.contains(cll.head.val())) {
-                    var allMaxDistanceCount = program.chars().filter(c -> c == cll.head.value).count();
-                    sum += cll.size * allMaxDistanceCount;
-                    program = program.replace(cll.head.val(), ""); // replace all
-                } else {
-                    var max = maxDistanceNode(program);
-                    sum += max.left();
-                    cll.head = max.right();
-                    program = program.replaceFirst(cll.head.val(), ""); // replace only the first one
-                }
-
-            }
+        if (p2) {
+            sum = solve(program, sum).left();
         } else {
             for (var i = 0; i < program.length(); i++) {
                 var next = program.charAt(i);
@@ -62,6 +52,22 @@ public class Problem02 {
             }
         }
         return sum;
+    }
+
+    Pair<Long, String> solve(String program, long sum) {
+        if (program.isEmpty()) {
+            return new Pair<>(sum, null);
+        }
+        if (program.contains(cll.head.val())) {
+            var allMaxDistanceCount = program.chars().filter(c -> c == cll.head.value).count();
+            sum += cll.size * allMaxDistanceCount;
+            return solve( program.replace(cll.head.val(), ""), sum); // remove all
+        } else {
+            var max = maxDistanceNode(program);
+            sum += max.left();
+            cll.head = max.right();
+            return solve(program.replaceFirst(cll.head.val(), ""), sum); // remove only the first
+        }
     }
 
     Pair<Integer, Node> maxDistanceNode(String program){
@@ -73,8 +79,6 @@ public class Problem02 {
         return mlist.getFirst();
     }
 }
-
-record Pair<T1, T2> (T1 left, T2 right) {}
 
 class Node {
 

@@ -74,14 +74,13 @@ public class Problem01Test {
     }
 
     void testTheThing(String filename, boolean leastCommon, boolean classic) throws IOException {
-        var start =  System.nanoTime();
         var data = InReader.lines(filename + ".in", this.getClass());
 
         var pb = new Problem01(data);
+        var start =  System.nanoTime();
         var out = pb.solve( leastCommon, classic);
         var elapsedNanos = System.nanoTime() - start;
         var elapsed = Duration.ofNanos(elapsedNanos);
-        log(leastCommon, classic, elapsed.toNanos());
         IO.println((classic ? "(Classic)>> " : "(Radix)  >> " ) + (!leastCommon ? "[most common]:  " : "[least common]: ") + elapsed.toNanos() + " ns");
 
         var expected  = InReader.lines(filename + ".out", this.getClass()).toList();
@@ -92,18 +91,4 @@ public class Problem01Test {
         }
     }
 
-    static void log(boolean leastCommon, boolean classic, long nano) {
-        String fn = "///Users/iulianacosmina/.work-mine/eng-sandbox/aoc/src/test/resources/benchmark/one/"
-                + (classic ? "classic" : "radix") + "_" + (leastCommon ? "lc" : "mc") + ".out";
-
-        try {
-            var path = Path.of(fn);
-            if (!Files.exists(path)) {
-                Files.createFile(path);
-            }
-            Files.writeString(path, nano + System.lineSeparator(), StandardOpenOption.APPEND);
-        } catch (IOException e) {
-            System.err.println(e);
-        }
-    }
 }

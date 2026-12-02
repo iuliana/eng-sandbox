@@ -32,7 +32,7 @@ package org.aoc2026;
 ///
 public class Problem03 {
 
- Object solve() {
+ Long solve( String data, boolean p2) {
   return null;
  }
 }

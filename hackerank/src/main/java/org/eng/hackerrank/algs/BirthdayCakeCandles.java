@@ -28,6 +28,7 @@ SOFTWARE.
 package org.eng.hackerrank.algs;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 ///
@@ -36,15 +37,18 @@ import java.util.List;
 /// You are in charge of the cake for a child's birthday. It will have one candle for each year of their total age.
 /// They will only be able to blow out the tallest of the candles. Your task is to count how many candles are the tallest.
 ///
-public interface BirthdayCakeCandles {
+public class BirthdayCakeCandles {
 
     public static int solve(List<Integer> candles) {
-        // Write your code here
-        return 0; // TODO
+        candles.sort((o1, o2) -> (-1) * Integer.compare(o1,o2));
+        int count =0;
+        int max = candles.getFirst();
+        do{
+            count++;
+            candles.removeFirst();
+        } while( !candles.isEmpty() && candles.getFirst() == max);
+        return count;
     }
-}
-
-class CandleCounter {
 }
 
 class CandlesInput {

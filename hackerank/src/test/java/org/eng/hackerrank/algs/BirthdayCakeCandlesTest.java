@@ -41,7 +41,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 ///
 /// @author iulianacosmina on 01/12/2026
 ///
-@Disabled
 public class BirthdayCakeCandlesTest {
 
     @Test
