@@ -46,7 +46,6 @@ public class Problem01 {
     Stream<String> input;
     List<Data> ids = new ArrayList<>();
 
-
     Long solve(boolean leastCommon, boolean classic){
         input.forEach(item -> {
             validate(item);
