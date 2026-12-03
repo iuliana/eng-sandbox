@@ -108,44 +108,44 @@ public class Problem03Test {
     }
 
     @Test
-    void testSample11() throws IOException {
+    void testSampleEleven() throws IOException {
         testTheThing("2026/three/sample-11", true);
     }
 
     @Test
-    void testSample12() throws IOException {
+    void testSampleTwelve() throws IOException {
         testTheThing("2026/three/sample-12", true);
     }
 
     @Test
-    void testSample13() throws IOException {
+    void testSampleThirteen() throws IOException {
         testTheThing("2026/three/sample-13", true);
     }
 
     @Test
-    void testSample14() throws IOException {
+    void testSampleFourteen() throws IOException {
         testTheThing("2026/three/sample-14", true);
     }
 
     @Test
-    void testSample15() throws IOException {
+    void testSampleFifteen() throws IOException {
         testTheThing("2026/three/sample-15", true);
     }
 
     @Test
-    void testSample16() throws IOException {
+    void testSampleSixteen() throws IOException {
         testTheThing("2026/three/sample-16", true);
     }
 
     @Test
-    void testSample17() throws IOException {
+    void testSampleSeventeen() throws IOException {
         testTheThing("2026/three/sample-17", true);
     }
 
     void testTheThing(String filename, boolean p2) throws IOException {
         var data = InReader.squareCharMatrix(filename + ".in", this.getClass());
 
-       for (int i = 0; i < data.length ; i++) {
+      /* for (int i = 0; i < data.length ; i++) {
             for (int j = 0; j < data.length; j++) {
                 System.out.print(data[i][j] + " ");
             }
@@ -157,7 +157,7 @@ public class Problem03Test {
                 System.out.printf("[%d, %d] ", i, j);
             }
             System.out.println();
-        }
+        }*/
 
         var pb = new Problem03();
         var start =  System.nanoTime();
@@ -166,7 +166,8 @@ public class Problem03Test {
 
         var elapsedNanos = System.nanoTime() - start;
         var elapsed = Duration.ofNanos(elapsedNanos);
-        IO.println((p2 ? "(P2) >> " : "(P1) >> " ) + elapsed.toNanos() + " ns");
+        //IO.println((p2 ? "(P2) >> " : "(P1) >> " ) + elapsed.toNanos() + " ns");
+        IO.println((p2 ? "(P2) >> " : "(P1) >> " ) + elapsed.toNanos() /1_000_000 + " ms");
 
         var expected  = InReader.lines(filename + ".out", this.getClass()).toList();
         if (!p2) {

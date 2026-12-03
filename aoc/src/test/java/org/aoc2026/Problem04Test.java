@@ -37,25 +37,39 @@ import java.time.Duration;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 ///
-/// @author iulianacosmina on 02/12/2026
+/// @author iulianacosmina on 2026-12-03
 ///
-@Disabled
 public class Problem04Test {
+
 
     @Test
     void testSampleZero() throws IOException {
         testTheThing("2026/four/sample-00", false);
-        //testTheThing("2026/two/sample-00", true);
+        //testTheThing("2026/four/sample-00", true);
     }
 
     @Test
     void testSampleOne() throws IOException {
         testTheThing("2026/four/sample-01", false);
-        //testTheThing("2026/two/sample-01", true);
+        //testTheThing("2026/four/sample-01", true);
     }
 
+    @Test
+    void testSampleTwo() throws IOException {
+        testTheThing("2026/four/sample-02", false);
+        //testTheThing("2026/four/sample-02", true);
+    }
+
+    // puzzle data
+    @Test
+    void testSampleThree() throws IOException {
+        testTheThing("2026/four/sample-03", false);
+        //testTheThing("2026/four/sample-03", true);
+    }
+
+
     void testTheThing(String filename, boolean p2) throws IOException {
-        var data = InReader.text(filename + ".in", this.getClass()).trim();
+        var data = InReader.lines(filename + ".in", this.getClass());
 
         var pb = new Problem04();
         var start =  System.nanoTime();
@@ -68,9 +82,9 @@ public class Problem04Test {
 
         var expected  = InReader.lines(filename + ".out", this.getClass()).toList();
         if (!p2) {
-            assertEquals(Long.parseLong(expected.getFirst()), out);
+assertEquals(Long.parseLong(expected.getFirst()), out);
         } else {
-            assertEquals(Long.parseLong(expected.getLast()), out);
+assertEquals(Long.parseLong(expected.getLast()), out);
         }
     }
 }

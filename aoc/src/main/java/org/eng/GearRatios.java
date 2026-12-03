@@ -37,7 +37,6 @@ import static java.lang.System.out;
 
 /**
  * Created by iuliana on 14/12/2023
- *
  * <a href="https://adventofcode.com/2023/day/3">Day Three</a>
  */
 public class GearRatios {
