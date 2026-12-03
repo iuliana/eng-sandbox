@@ -62,6 +62,19 @@ public class InReader {
         return matrix;
     }
 
+    public static char[][] squareCharMatrix(String fileName, Class c)throws IOException {
+        var lines = lines(fileName, c).toList();
+        var n = lines.size();
+        var matrix = new char[n][n];
+        for (int i = 0; i < n; i++) {
+            char[] vals = lines.get(i).replaceAll("\\s+$", "").toCharArray();
+            for (int j = 0; j < vals.length; j++) {
+               matrix[i][j]= vals[j];
+            }
+        }
+        return matrix;
+    }
+
     public static String text(String fileName, Class c) throws IOException {
         return Files.readString(Path.of(Objects.requireNonNull(c.getClassLoader().getResource(fileName)).getPath()), StandardCharsets.UTF_8);
     }

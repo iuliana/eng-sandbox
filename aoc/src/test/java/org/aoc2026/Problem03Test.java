@@ -39,23 +39,125 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 ///
 /// @author iulianacosmina on 02/12/2026
 ///
-@Disabled
 public class Problem03Test {
 
     @Test
     void testSampleZero() throws IOException {
         testTheThing("2026/three/sample-00", false);
-        //testTheThing("2026/two/sample-00", true);
+        testTheThing("2026/three/sample-00", true);
     }
 
     @Test
     void testSampleOne() throws IOException {
-        testTheThing("2026/two/sample-01", false);
-        //testTheThing("2026/two/sample-01", true);
+        testTheThing("2026/three/sample-01", false);
+    }
+
+    @Test
+    void testSampleTwo() throws IOException {
+        testTheThing("2026/three/sample-02", false);
+    }
+
+
+    @Test
+    void testSampleThree() throws IOException {
+        testTheThing("2026/three/sample-03", false);
+    }
+
+
+    @Test
+    void testSampleFour() throws IOException {
+        testTheThing("2026/three/sample-04", false);
+    }
+
+
+    @Test
+    void testSampleFive() throws IOException {
+        testTheThing("2026/three/sample-05", false);
+    }
+
+
+    @Test
+    void testSampleSix() throws IOException {
+        testTheThing("2026/three/sample-06", false);
+    }
+
+
+    @Test
+    void testSampleSeven() throws IOException {
+        testTheThing("2026/three/sample-07", false);
+    }
+
+
+    @Test
+    void testSampleEight() throws IOException {
+        testTheThing("2026/three/sample-08", false);
+    }
+
+
+    @Test
+    void testSampleNine() throws IOException {
+        testTheThing("2026/three/sample-09", false);
+    }
+
+
+    // puzzle sample
+    @Test
+    void testSampleTen() throws IOException {
+        testTheThing("2026/three/sample-10", false);
+        testTheThing("2026/three/sample-10", true);
+    }
+
+    @Test
+    void testSample11() throws IOException {
+        testTheThing("2026/three/sample-11", true);
+    }
+
+    @Test
+    void testSample12() throws IOException {
+        testTheThing("2026/three/sample-12", true);
+    }
+
+    @Test
+    void testSample13() throws IOException {
+        testTheThing("2026/three/sample-13", true);
+    }
+
+    @Test
+    void testSample14() throws IOException {
+        testTheThing("2026/three/sample-14", true);
+    }
+
+    @Test
+    void testSample15() throws IOException {
+        testTheThing("2026/three/sample-15", true);
+    }
+
+    @Test
+    void testSample16() throws IOException {
+        testTheThing("2026/three/sample-16", true);
+    }
+
+    @Test
+    void testSample17() throws IOException {
+        testTheThing("2026/three/sample-17", true);
     }
 
     void testTheThing(String filename, boolean p2) throws IOException {
-        var data = InReader.text(filename + ".in", this.getClass()).trim();
+        var data = InReader.squareCharMatrix(filename + ".in", this.getClass());
+
+       for (int i = 0; i < data.length ; i++) {
+            for (int j = 0; j < data.length; j++) {
+                System.out.print(data[i][j] + " ");
+            }
+            System.out.println();
+        }
+
+        for (int i = 0; i < data.length; i++) {
+            for (int j = 0; j < data.length; j++) {
+                System.out.printf("[%d, %d] ", i, j);
+            }
+            System.out.println();
+        }
 
         var pb = new Problem03();
         var start =  System.nanoTime();

@@ -29,10 +29,51 @@ package org.aoc2026;
 
 ///
 /// @author iulianacosmina on 30/11/2026
+///[Day Three](https://adventofcode.com/2026/day/3)
 ///
 public class Problem03 {
 
- Long solve( String data, boolean p2) {
-  return null;
+ Long solve( char[][] data, boolean p2) {
+  var n = data.length;
+  long count = 0;
+
+  for (var step = 1; step < n; step++) {
+   for (int i = 0; i < n - step; i++) {
+    for (int j = 0; j < n - step; j++) {
+     if (checkCorners(data[i][j], data[i + step][j], data[i][j + step], data[i + step][j + step])) count++;
+     if (p2) count += (countRotations(data,i,j , i, j +step, i +step, j, i+step, j+step,step));
+    }
+   }
+  }
+  return count;
  }
+
+ private int countRotations( char[][] data, int tlX, int tlY, int trX, int trY,  int blX, int blY, int brX, int brY, int step) {
+  int n = data.length;
+  int count =0;
+  int r = 1;  // we have rotations == size of the step
+
+  while (r <= step) {
+   if (r == 1) {
+    tlY++;
+    trX++;
+    trY++;
+    brX++;
+   } else {
+    tlY++;
+    trX++;
+    blX--;
+    brY--;
+   }
+   if (tlY < n && trX < n && trY <n && brX < n &&
+           checkCorners(data[tlX][tlY], data[trX][trY], data[blX][blY], data[brX][brY])) count++;
+   r++;
+  }
+  return count;
+ }
+
+ boolean checkCorners(char tl, char tr, char bl, char br){
+  return tl == '#' && tr == '#' && bl == '#' && br == '#';
+ }
+
 }
