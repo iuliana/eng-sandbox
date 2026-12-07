@@ -28,4 +28,5 @@ SOFTWARE.
 module eng.sandbox.aoc {
     requires eng.sandbox.utilities;
     requires org.slf4j;
+    requires java.management;
 }

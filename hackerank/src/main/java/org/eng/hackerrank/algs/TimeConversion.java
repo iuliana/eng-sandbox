@@ -27,6 +27,8 @@ SOFTWARE.
 */
 package org.eng.hackerrank.algs;
 
+import java.util.regex.Pattern;
+
 ///
 /// @author iulianacosmina on 02/12/2026\
 /// [Time Conversion](https://www.hackerrank.com/challenges/time-conversion/problem?isFullScreen=true)
@@ -35,9 +37,38 @@ package org.eng.hackerrank.algs;
 /// - 12:00:00PM on a 12-hour clock is 12:00:00 on a 24-hour clock.
 public class TimeConversion {
 
- public static String timeConversion(String s) {
-  // Write your code here
-  return null;
+ public static String timeConversion(String text) {
+  var pattern = Pattern.compile("^\\d{2}:\\d{2}:\\d{2}(AM|PM)$");
+  var matcher = pattern.matcher(text);
+
+  if(!matcher.find()) {
+      throw new IllegalArgumentException("Malformed time: " + text);
+  }
+
+  var ampm = text.substring(text.length() -2 );
+
+  var rem = text.replace(ampm, "");
+  var parts = rem.split(":");
+  var hours = parts[0];
+
+  if(ampm.equals("AM") ) {
+      if (hours.equals("12")) {
+          parts[0] = "00";
+      }
+  } else { // PM
+      var asNo = Integer.parseInt(hours);
+      if(asNo < 12) {
+          asNo = asNo + 12;
+          parts[0] = asNo + "";
+      }
+  }
+
+  var sb = new StringBuilder();
+     for (int i = 0; i < parts.length; i++) {
+         sb.append(parts[i]).append(":");
+     }
+
+  return sb.replace(sb.length()-1, sb.length(), "").toString();
  }
 
 }

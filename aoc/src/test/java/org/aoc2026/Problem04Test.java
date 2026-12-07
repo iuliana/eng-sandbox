@@ -41,7 +41,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 ///
 public class Problem04Test {
 
-
     @Test
     void testSampleZero() throws IOException {
         testTheThing("2026/four/sample-00", false);
@@ -64,9 +63,13 @@ public class Problem04Test {
     @Test
     void testSampleThree() throws IOException {
         testTheThing("2026/four/sample-03", false);
-        //testTheThing("2026/four/sample-03", true);
+        testTheThing("2026/four/sample-03", true);
     }
 
+    @Test
+    void testSampleFour() throws IOException {
+        testTheThing("2026/four/sample-04", true);
+    }
 
     void testTheThing(String filename, boolean p2) throws IOException {
         var data = InReader.lines(filename + ".in", this.getClass());
@@ -82,9 +85,9 @@ public class Problem04Test {
 
         var expected  = InReader.lines(filename + ".out", this.getClass()).toList();
         if (!p2) {
-assertEquals(Long.parseLong(expected.getFirst()), out);
+            assertEquals(Long.parseLong(expected.getFirst()), out);
         } else {
-assertEquals(Long.parseLong(expected.getLast()), out);
+            assertEquals(Long.parseLong(expected.getLast()), out);
         }
     }
 }

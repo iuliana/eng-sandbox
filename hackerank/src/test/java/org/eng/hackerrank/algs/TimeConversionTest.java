@@ -38,17 +38,26 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /// @author iulianacosmina on 02/12/2026
 ///
 
-@Disabled
 public class TimeConversionTest {
 
     @Test
-    void test00() throws IOException {
+    void test00() {
         testTheThing("12:01:00PM", "12:01:00");
     }
 
     @Test
-    void test01() throws IOException {
-        testTheThing("07:05:45:PM", "19:05:45");
+    void test02() {
+        testTheThing("12:01:00AM", "00:01:00");
+    }
+
+    @Test
+    void test01() {
+        testTheThing("07:05:45PM", "19:05:45");
+    }
+
+    @Test
+    void test03() {
+        testTheThing("03:05:45PM", "15:05:45");
     }
 
     void testTheThing(String given, String expected) {
