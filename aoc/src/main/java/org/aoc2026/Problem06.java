@@ -28,23 +28,12 @@ SOFTWARE.
 package org.aoc2026;
 
 ///
-/// @author iulianacosmina on 07/12/2026
+/// @author iulianacosmina on 2026-12-12
 ///
-public class Dummy {
+public class Problem06 {
 
-    static void main() {
-        variations("ABC","",5);
-    }
+ Long solve( String data, boolean p2) {
+  return null;
+ }
 
-    static void variations(String x, String pre, int len) {
-        if(len==0) {
-            System.out.println(pre);
-            return;
-        }
-        for(int i=0;i<x.length();i++) {
-            String p = pre+x.charAt(i);
-            variations(x,p,len-1);
-        }
-    } //note recursive does not remove items
-    //outputs AA,AB,AC,BA,BB,BC,CA,CB,CC
 }

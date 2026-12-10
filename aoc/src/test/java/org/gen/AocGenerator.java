@@ -34,7 +34,6 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.Locale;
 
 import static org.eng.utilities.NumberToTextConverter.convertToWords;
 
@@ -49,8 +48,8 @@ public class AocGenerator {
         var fn = ws + "/aoc/src/{DEST}/java/org/aoc2026/{CLASS_NAME}.java";
         var testDir = ws + "/aoc/src/test/resources/2026/{TEST}";
 
-        var clazz = "Problem04"; // edit this with new class name
-        var testDirIdx = "four";  // edit this with new test dir name
+        var clazz = "Problem06"; // edit this with new class name
+        var testDirIdx = "six";  // edit this with new test dir name
 
         try {
             // Problem class
@@ -82,7 +81,7 @@ public class AocGenerator {
                 var idxNo = ("" + i).length() == 1 ? "0" + i : "" + i;
                 methods = methods.concat(
                         method.replace("{Cnt}", idxWord)
-                                .replace("{cnt}", idxWord.toLowerCase(Locale.ROOT))
+                                .replace("{cnt}", testDirIdx)
                                 .replace("{idx}", idxNo));
                 var testInPath = Path.of(testDirPathStr + File.separator + "sample-" + idxNo + ".in");
                 Files.createFile(testInPath);
