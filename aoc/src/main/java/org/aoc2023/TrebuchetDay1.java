@@ -1,4 +1,4 @@
-package org.mytoys;
+package org.aoc2023;
 
 import java.io.IOException;
 import java.nio.file.Files;

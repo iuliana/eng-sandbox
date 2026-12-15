@@ -27,13 +27,98 @@ SOFTWARE.
 */
 package org.aoc2026;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.PriorityQueue;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Stream;
+
 ///
 /// @author iulianacosmina on 2026-12-12
-///
+/// [Day Six](https://adventofcode.com/2026/day/6)
+/// 2 links = conrners
+/// 3 links = edges
+/// 4 links = internal
+/// list of paths equal in size that lead to an edge (3 links)
 public class Problem06 {
+  Map<Integer, Set<Integer>> nodes = new HashMap<>(); // node label, adjacent edges
 
- Long solve( String data, boolean p2) {
-  return null;
+ Long solve(Stream<String> data, boolean p2) {
+  data.forEach(d -> {
+           var parts = d.split("-");
+           var val = Integer.parseInt(parts[0]);
+           var set = nodes.containsKey(val) ? nodes.get(val):  new HashSet<Integer>();
+
+           var links = parts[1].split(",");
+
+           for (String s : links) {
+            var link = Integer.parseInt(s);
+            var set2 = nodes.containsKey(link) ? nodes.get(link) : new HashSet<Integer>();
+            set2.add(val);
+            nodes.put(link, set2);
+            set.add(link);
+           }
+           nodes.put(val, set);
+          }
+  );
+
+ var center = new AtomicInteger(0);
+
+  nodes.entrySet().stream().sorted((e1,e2) -> Integer.compare(e2.getValue().size(), e1.getValue().size()))
+          .forEach(
+                  e -> {
+                      if (e.getValue().size() == 4) { // isInternal
+                         // System.out.println(">> internal: " + e.getKey()  + "\t " + e.getValue());
+                          List<List<Integer>> paths =  new ArrayList<>();
+                          for (int link : e.getValue()) {
+                              paths.add( bfs(nodes, link) );
+                          }
+                          var size = paths.getFirst().size();
+                          var pc = paths.stream().filter(p ->  p.size() == size).count();
+                          if (pc ==4) {
+                             if(size == 20) { // size of path = rad(nodes.size) - 1
+                                 center.set(e.getKey());
+                                 System.out.println(">>>result>>>" + e.getKey());
+                             }
+                          }
+                      }
+                  }
+          );
+  return (long) center.get();
  }
+
+ ArrayList<Integer> bfs(Map<Integer, Set<Integer>> graph, Integer root) {
+     Map<Integer, Boolean> vis = new HashMap<>();
+     ArrayList<Integer> res = new ArrayList<>();
+
+     PriorityQueue<Integer> q = new PriorityQueue<>();
+     vis.put(root, true); // marking root as visited
+     q.add(root);  // adding it to the queue
+
+    while (! q.isEmpty()) {
+        var v = q.poll();
+        res.add(v);
+        if (graph.get(v).size() == 3) {    // is edge
+            return res;
+        }
+
+        for (var w : graph.get(v)) {
+            if (!vis.containsKey(w)) { // not visited
+                vis.put(w, true);
+                q.add(w);
+            }
+        }
+    }
+    return res;
+
+ }
+
+
+
+
 
 }

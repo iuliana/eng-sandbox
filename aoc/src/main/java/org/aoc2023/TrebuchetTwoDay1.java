@@ -1,13 +1,11 @@
 
-package org.mytoys;
+package org.aoc2023;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.atomic.AtomicReference;
-import java.util.stream.Stream;
 
 public class TrebuchetTwoDay1 {
     

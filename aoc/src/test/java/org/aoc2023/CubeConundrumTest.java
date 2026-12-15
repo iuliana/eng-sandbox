@@ -25,7 +25,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
-package org.eng;
+package org.aoc2023;
 
 import org.eng.utilities.InReader;
 import org.junit.jupiter.api.Test;
@@ -37,7 +37,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static java.lang.System.out;
-import static org.eng.CubeConundrum.TOTAL;
+import static org.aoc2023.CubeConundrum.TOTAL;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**

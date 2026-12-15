@@ -1,4 +1,4 @@
-package org.eng;
+package org.aoc2023;
 
 
 import org.eng.utilities.InReader;
@@ -6,10 +6,13 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
+import static org.aoc2023.TrebuchetTwoDay1V2.computeWithEntry;
+import static org.aoc2023.TrebuchetTwoDay1V2.findDigitFromEnd;
+import static org.aoc2023.TrebuchetTwoDay1V2.findDigitFromStart;
+import static org.aoc2023.TrebuchetTwoDay1V2.getDigits;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.eng.TrebuchetTwoDay1.*;
 
-public class TrebuchetTwoDay1Test {
+public class TrebuchetTwoDay1V2Test {
 
     @Test
     void checkgetDigits() {

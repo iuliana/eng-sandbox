@@ -78,60 +78,59 @@ public class Problem02 {
         mlist.sort((o1, o2) -> Integer.compare(o2.left(), o1.left()));
         return mlist.getFirst();
     }
-}
 
-class Node {
+    static class Node {
 
-    char value;
-    Node next;
+        char value;
+        Node next;
 
-    public Node(char value) {
-        this.value = value;
-    }
-
-    public String val() {
-        return value + "";
-    }
-}
-
-
-class CircularLinkedList {
-    Node head = null;
-    Node tail = null;
-    int size = 0;
-
-    public void addNode(char value) {
-        var newNode = new Node(value);
-
-        if (head == null) {
-            head = newNode;
-        } else {
-            tail.next = newNode;
+        public Node(char value) {
+            this.value = value;
         }
 
-        tail = newNode;
-        tail.next = head;
-        size++;
-    }
-
-    public Pair<Integer, Node> traverse(char nextCh, boolean changeHead) {
-        int sum = 0;
-        var currentNode = head;
-
-        if (currentNode.value == nextCh) {
-            return new Pair<>(size, currentNode); // fast exit
+        public String val() {
+            return value + "";
         }
-        return traverse(nextCh,changeHead, sum, currentNode.next);
     }
 
-    public Pair<Integer, Node> traverse(char nextCh, boolean changeHead, Integer sum, Node currentNode) {
-        sum++;
-        if (currentNode.value == nextCh) {
-            if (changeHead) {
-                head = currentNode; // moving the head
+    static class CircularLinkedList {
+        Node head = null;
+        Node tail = null;
+        int size = 0;
+
+        public void addNode(char value) {
+            var newNode = new Node(value);
+
+            if (head == null) {
+                head = newNode;
+            } else {
+                tail.next = newNode;
             }
-            return new Pair<>(sum, currentNode);
+
+            tail = newNode;
+            tail.next = head;
+            size++;
         }
-        return traverse(nextCh, changeHead, sum, currentNode.next);
+
+        public Pair<Integer, Node> traverse(char nextCh, boolean changeHead) {
+            int sum = 0;
+            var currentNode = head;
+
+            if (currentNode.value == nextCh) {
+                return new Pair<>(size, currentNode); // fast exit
+            }
+            return traverse(nextCh,changeHead, sum, currentNode.next);
+        }
+
+        public Pair<Integer, Node> traverse(char nextCh, boolean changeHead, Integer sum, Node currentNode) {
+            sum++;
+            if (currentNode.value == nextCh) {
+                if (changeHead) {
+                    head = currentNode; // moving the head
+                }
+                return new Pair<>(sum, currentNode);
+            }
+            return traverse(nextCh, changeHead, sum, currentNode.next);
+        }
     }
 }

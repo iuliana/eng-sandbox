@@ -25,7 +25,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
-package org.eng;
+package org.aoc2025;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -47,7 +47,7 @@ import java.util.stream.Stream;
 /// The actual password is the number of times the dial is left pointing at 0 after any rotation in the sequence.
 public class DialRotations {
 
-    int solve(final String filename) throws IOException {
+    public int solve(final String filename) throws IOException {
         var lines = DialRotations.lines(filename, this.getClass()).toList();
         var in = new SecretEntranceInput(lines);
         in.validate();

@@ -142,9 +142,9 @@ public class {CLASS_NAME} {
 
         var expected  = InReader.lines(filename + ".out", this.getClass()).toList();
         if (!p2) {
-assertEquals(Long.parseLong(expected.getFirst()), out);
+            assertEquals(Long.parseLong(expected.getFirst()), out);
         } else {
-assertEquals(Long.parseLong(expected.getLast()), out);
+            assertEquals(Long.parseLong(expected.getLast()), out);
         }
     }
 }

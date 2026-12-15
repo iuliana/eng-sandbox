@@ -1,5 +1,5 @@
 
-package org.eng;
+package org.aoc2023;
 
 import org.eng.utilities.InReader;
 
@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Stream;
 
-public class TrebuchetTwoDay1 {
+public class TrebuchetTwoDay1V2 {
     
    static Map<String, String> DIGITS =  new HashMap<>() {{
        //put("zero", "0");
@@ -105,21 +105,21 @@ public class TrebuchetTwoDay1 {
 
     public static Integer computeWithEntry(Stream<String> entry) throws IOException {
        return  entry
-               .map(TrebuchetTwoDay1::getDigits)
+               .map(TrebuchetTwoDay1V2::getDigits)
                .reduce(Integer::sum).orElse(-1);
     }
 
 
     static void main() throws IOException {
-       var trebuchet = new TrebuchetTwoDay1();
+       var trebuchet = new TrebuchetTwoDay1V2();
         System.out.println(trebuchet.sum);
     }
 
     Integer sum;
 
-    TrebuchetTwoDay1() throws IOException {
+    TrebuchetTwoDay1V2() throws IOException {
         sum = InReader.lines("input.txt", this.getClass())
-                .map(TrebuchetTwoDay1::getDigits)
+                .map(TrebuchetTwoDay1V2::getDigits)
                 .reduce(Integer::sum).orElse(Integer.MIN_VALUE);
     }
 }

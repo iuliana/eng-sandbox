@@ -1,7 +1,7 @@
 /*
 Freeware License, some rights reserved
 
-Copyright (c) 2023 Iuliana Cosmina
+Copyright (c) 2024 Iuliana Cosmina
 
 Permission is hereby granted, free of charge, to anyone obtaining a copy 
 of this software and associated documentation files (the "Software"), 
@@ -25,7 +25,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
-package org.eng;
+package org.aoc2023;
 
 import org.eng.utilities.InReader;
 import org.junit.jupiter.api.Test;
@@ -38,8 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /**
  * Created by iuliana on 10/12/2023
  */
-public class NumericCypherTest {
-
+public class AlphaNumericCypherTest {
     @Test
     void testSampleZero() throws IOException {
         testTheThing("alpha-numeric/aoc-00");
@@ -47,12 +46,32 @@ public class NumericCypherTest {
 
     @Test
     void testSampleOne() throws IOException {
-        testTheThing("alpha-numeric/aoc-01");
+        testTheThing("alpha-numeric/aoc-01-2");
+    }
+
+    @Test
+    void testSampleTwo() throws IOException {
+        testTheThing("alpha-numeric/aoc-02");
+    }
+
+    @Test
+    void testSampleThree() throws IOException {
+        testTheThing("alpha-numeric/aoc-03");
+    }
+
+    @Test
+    void testSampleFour() throws IOException {
+        testTheThing("alpha-numeric/aoc-04");
+    }
+
+    @Test
+    void testSampleFive() throws IOException {
+        testTheThing("alpha-numeric/aoc-05");
     }
 
     @Test
     void testSampleOfficial() throws IOException {
-        testTheThing("alpha-numeric/aoc-99");
+        testTheThing("alpha-numeric/aoc-99-2");
     }
 
     void testTheThing(String filename) throws IOException {
@@ -60,7 +79,7 @@ public class NumericCypherTest {
         try(BufferedReader br = InReader.getReader(filename + ".in", this.getClass())) {
             String line;
             while ( (line = br.readLine()) != null) {
-                sum += NumericCypher.decode(line);
+                sum += AlphaNumericCypher.decode(line);
             }
         }
 

@@ -42,75 +42,27 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class Problem06Test {
 
 
-    @Test @Disabled
+    @Test
     void testSampleZero() throws IOException {
         testTheThing("2026/six/sample-00", false);
         //testTheThing("2026/six/sample-00", true);
     }
 
-    @Test @Disabled
+    @Test
     void testSampleOne() throws IOException {
         testTheThing("2026/six/sample-01", false);
         //testTheThing("2026/six/sample-01", true);
     }
 
-    @Test @Disabled
+    // puzzle input -  2026 - too high | 401, 630 too low
+    @Test
     void testSampleTwo() throws IOException {
         testTheThing("2026/six/sample-02", false);
         //testTheThing("2026/six/sample-02", true);
     }
 
-    @Test @Disabled
-    void testSampleThree() throws IOException {
-        testTheThing("2026/six/sample-03", false);
-        //testTheThing("2026/six/sample-03", true);
-    }
-
-    @Test @Disabled
-    void testSampleFour() throws IOException {
-        testTheThing("2026/six/sample-04", false);
-        //testTheThing("2026/six/sample-04", true);
-    }
-
-    @Test @Disabled
-    void testSampleFive() throws IOException {
-        testTheThing("2026/six/sample-05", false);
-        //testTheThing("2026/six/sample-05", true);
-    }
-
-    @Test @Disabled
-    void testSampleSix() throws IOException {
-        testTheThing("2026/six/sample-06", false);
-        //testTheThing("2026/six/sample-06", true);
-    }
-
-    @Test @Disabled
-    void testSampleSeven() throws IOException {
-        testTheThing("2026/six/sample-07", false);
-        //testTheThing("2026/six/sample-07", true);
-    }
-
-    @Test @Disabled
-    void testSampleEight() throws IOException {
-        testTheThing("2026/six/sample-08", false);
-        //testTheThing("2026/six/sample-08", true);
-    }
-
-    @Test @Disabled
-    void testSampleNine() throws IOException {
-        testTheThing("2026/six/sample-09", false);
-        //testTheThing("2026/six/sample-09", true);
-    }
-
-    @Test @Disabled
-    void testSampleTen() throws IOException {
-        testTheThing("2026/six/sample-10", false);
-        //testTheThing("2026/six/sample-10", true);
-    }
-
-
     void testTheThing(String filename, boolean p2) throws IOException {
-        var data = InReader.text(filename + ".in", this.getClass()).trim();
+        var data = InReader.lines(filename + ".in", this.getClass());
 
         var pb = new Problem06();
         var start =  System.nanoTime();
@@ -123,9 +75,9 @@ public class Problem06Test {
 
         var expected  = InReader.lines(filename + ".out", this.getClass()).toList();
         if (!p2) {
-assertEquals(Long.parseLong(expected.getFirst()), out);
+            assertEquals(Long.parseLong(expected.getFirst()), out);
         } else {
-assertEquals(Long.parseLong(expected.getLast()), out);
+            assertEquals(Long.parseLong(expected.getLast()), out);
         }
     }
 }
