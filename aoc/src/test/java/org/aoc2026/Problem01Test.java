@@ -28,13 +28,9 @@ SOFTWARE.
 package org.aoc2026;
 
 import org.eng.utilities.InReader;
-import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
 import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -81,7 +77,7 @@ public class Problem01Test {
         var out = pb.solve( leastCommon, classic);
         var elapsedNanos = System.nanoTime() - start;
         var elapsed = Duration.ofNanos(elapsedNanos);
-        IO.println((classic ? "(Classic)>> " : "(Radix)  >> " ) + (!leastCommon ? "[most common]:  " : "[least common]: ") + elapsed.toNanos() + " ns");
+        IO.println((classic ? "(P1)>> " : "(Radix)  >> " ) + (!leastCommon ? "[most common]:  " : "[least common]: ") + elapsed.toNanos() + " ns");
 
         var expected  = InReader.lines(filename + ".out", this.getClass()).toList();
         if (!leastCommon) {

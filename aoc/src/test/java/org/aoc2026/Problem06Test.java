@@ -75,9 +75,9 @@ public class Problem06Test {
 
         var expected  = InReader.lines(filename + ".out", this.getClass()).toList();
         if (!p2) {
-            assertEquals(Long.parseLong(expected.getFirst()), out);
+            assertEquals(Integer.parseInt(expected.getFirst()), out);
         } else {
-            assertEquals(Long.parseLong(expected.getLast()), out);
+            assertEquals(Integer.parseInt(expected.getLast()), out);
         }
     }
 }
